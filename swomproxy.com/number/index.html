@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWOM Proxy — Phone Validator</title>
+<style>
+:root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--accent-2:#7c3aed;--muted:#9aa6b2;--glass:rgba(255,255,255,0.04);} 
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial,'Noto Sans',sans-serif;background:linear-gradient(180deg,#071424 0%, #071a2b 60%);color:#e6eef6;min-height:100vh;padding:28px}
+.container{max-width:980px;margin:0 auto}
+.header{display:flex;align-items:center;gap:16px}
+.logo{width:68px;height:68px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 8px 30px rgba(124,58,237,0.18)}
+.logo h1{margin:0;font-size:18px;color:#fff}
+.title{line-height:1}
+.title h2{margin:0;font-size:20px}
+.title p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.card{background:var(--card);border-radius:12px;padding:18px;margin-top:18px;box-shadow:0 6px 30px rgba(2,6,23,0.6);}
+.form-row{display:flex;gap:12px;flex-wrap:wrap}
+.input{flex:1;min-width:200px}
+input[type=text]{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;font-size:14px}
+.btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:0;padding:10px 16px;border-radius:10px;color:#051024;font-weight:600;cursor:pointer}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:600;font-size:13px}
+.badge-yes{background:rgba(16,185,129,0.14);color:#10b981}
+.badge-no{background:rgba(239,68,68,0.12);color:#ef4444}
+.badge-unknown{background:rgba(148,163,184,0.08);color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.info-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:14px;border-radius:10px;border:1px solid var(--glass)}
+.info-card h4{margin:0 0 6px;font-size:13px;color:var(--muted)}
+.info-card p{margin:0;font-size:16px;font-weight:700}
+.table{width:100%;border-collapse:collapse;margin-top:16px}
+.table th{background:rgba(255,255,255,0.03);text-align:left;padding:10px;border-bottom:1px solid rgba(255,255,255,0.03);font-weight:600}
+.table td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.02)}
+.small{font-size:13px;color:var(--muted)}
+.copy-btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:6px 8px;border-radius:8px;color:inherit;cursor:pointer}
+.footer{margin-top:18px;color:var(--muted);font-size:13px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo"><h1>SWOM</h1></div>
+        <div class="title">
+            <h2>SWOM Proxy — Phone Validator</h2>
+            <p class="small">Fast phone checks · checks only important fields</p>
+        </div>
+        <div style="margin-left:auto">
+            <a href="?action=logout" class="small" style="color:#9aa6b2;text-decoration:none">Logout</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <form method="post" onsubmit="document.getElementById('btn').disabled=true;">
+            <div class="form-row">
+                <div class="input">
+                    <label class="small">Phone number</label>
+                    <input type="text" name="phone" placeholder="e.g. +12182145019" value="+17042361094">
+                </div>
+                <div style="width:180px">
+                    <label class="small">Countries (optional)</label>
+                    <input type="text" name="countries" placeholder="US,CA" value="">
+                </div>
+                <div style="display:flex;align-items:end">
+                    <button id="btn" class="btn" type="submit">Check Now</button>
+                </div>
+            </div>
+            
+        </form>
+
+        
+                    <div class="grid">
+                <div class="info-card">
+                    <h4>Message</h4>
+                    <p>Phone is valid.</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>Status</h4>
+                    <p><span class="badge badge-yes">Success</span></p>
+                </div>
+
+                <div class="info-card">
+                    <h4>Local Format</h4>
+                    <p>(704) 236-1094</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>Active / Valid</h4>
+                    <p>
+                        <span class="badge badge-yes">Yes</span>                        &nbsp; <span class="badge badge-yes">Yes</span>                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h4>Fraud Score</h4>
+                    <p style="color:#9ae6b4;font-weight:700">0</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>Line Type</h4>
+                    <p>Wireless</p>
+                </div>
+
+            </div>
+
+            <table class="table">
+                <tr><th>Field</th><th>Value</th></tr>
+                                    <tr>
+                        <td class="small">message</td>
+                        <td>
+                                                                                                <span>Phone is valid.</span>
+                                                                                                                        </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">success</td>
+                        <td>
+                                                                                                <span class="badge badge-yes">Yes</span>                                                                                    </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">local_format</td>
+                        <td>
+                                                                                                <span>(704) 236-1094</span>
+                                                                            <button class="copy-btn" onclick="copyText(event,'(704) 236-1094')">Copy</button>
+                                                                                                                        </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">valid</td>
+                        <td>
+                                                                                                <span class="badge badge-yes">Yes</span>                                                                                    </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">fraud_score</td>
+                        <td>
+                                                                                                <span>0</span>
+                                                                                                                        </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">recent_abuse</td>
+                        <td>
+                                                                                                <span class="badge badge-no">No</span>                                                                                    </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">VOIP</td>
+                        <td>
+                                                                                                <span class="badge badge-no">No</span>                                                                                    </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">prepaid</td>
+                        <td>
+                                                                                                <span class="badge badge-no">No</span>                                                                                    </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">risky</td>
+                        <td>
+                                                                                                <span class="badge badge-no">No</span>                                                                                    </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">active</td>
+                        <td>
+                                                                                                <span class="badge badge-yes">Yes</span>                                                                                    </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">carrier</td>
+                        <td>
+                                                                                                <span>T-Mobile</span>
+                                                                                                                        </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">line_type</td>
+                        <td>
+                                                                                                <span>Wireless</span>
+                                                                                                                        </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">country</td>
+                        <td>
+                                                                                                <span>US</span>
+                                                                                                                        </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">city</td>
+                        <td>
+                                                                                                <span>CHARLOTTE</span>
+                                                                                                                        </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">zip_code</td>
+                        <td>
+                                                                                                <span>28202</span>
+                                                                                                                        </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">region</td>
+                        <td>
+                                                                                                <span>NC</span>
+                                                                                                                        </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">active_status</td>
+                        <td>
+                                                                                                <span>Active Line - High Confidence</span>
+                                                                                                                        </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">leaked</td>
+                        <td>
+                                                                                                <span class="badge badge-yes">Yes</span>                                                                                    </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">spammer</td>
+                        <td>
+                                                                                                <span class="badge badge-no">No</span>                                                                                    </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">timezone</td>
+                        <td>
+                                                                                                <span>America/New_York</span>
+                                                                                                                        </td>
+                    </tr>
+                                    <tr>
+                        <td class="small">user_activity</td>
+                        <td>
+                                                                                                <span>Enterprise L4+ required.</span>
+                                                                                                                        </td>
+                    </tr>
+                            </table>
+
+        
+            </div>
+
+        
+        <div class="footer">
+            <div>Enjoy Every SWOM Lovers 😍</div>
+        </div>
+    </div>
+
+   
+</div>
+
+<script>
+function copyText(e, text){
+    e.preventDefault();
+    navigator.clipboard?.writeText(text).then(()=>{
+        alert('Copied: ' + text);
+    }).catch(()=>{
+        prompt('Copy this:', text);
+    });
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"817fbb21a2904679ad1d083e2efb3e8b","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
